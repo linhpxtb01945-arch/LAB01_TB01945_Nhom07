@@ -7,6 +7,10 @@ namespace FirstTests.Pages
         private readonly By tenSanPham =
             By.CssSelector("[data-test='inventory-item-name']");
 
+        // [Lab 7] Nút Checkout ở trang giỏ hàng
+        private readonly By nutThanhToan =
+            By.Id("checkout");
+
         public CartPage(IWebDriver driver) : base(driver)
         {
         }
@@ -22,6 +26,14 @@ namespace FirstTests.Pages
 
                 return cacTen.Count > 0 ? cacTen[0].Text : null;
             });
+        }
+
+        // [Lab 7] Bấm Checkout và chuyển sang trang nhập thông tin thanh toán
+        public CheckoutPage BamThanhToan()
+        {
+            TimCoTheBam(nutThanhToan).Click();
+
+            return new CheckoutPage(driver);
         }
     }
 }
