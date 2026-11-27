@@ -1,0 +1,50 @@
+[
+  {
+    "TenCa": "Checkout_Bien_MotKyTu",
+    "Nhom": "bien",
+    "Ten": "A",
+    "Ho": "B",
+    "MaBuuChinh": "1",
+    "ThongBaoLoi": ""
+  },
+  {
+    "TenCa": "Checkout_Bien_KyTuDacBietTiengViet",
+    "Nhom": "bien",
+    "Ten": "Nguyễn @#$",
+    "Ho": "Văn A %^&",
+    "MaBuuChinh": "70000",
+    "ThongBaoLoi": ""
+  },
+  {
+    "TenCa": "Checkout_Loi_ThieuTen",
+    "Nhom": "loi",
+    "Ten": "",
+    "Ho": "Doe",
+    "MaBuuChinh": "10000",
+    "ThongBaoLoi": "Error: First Name is required"
+  },
+  {
+    "TenCa": "Checkout_Loi_ThieuHo",
+    "Nhom": "loi",
+    "Ten": "John",
+    "Ho": "",
+    "MaBuuChinh": "10000",
+    "ThongBaoLoi": "Error: Last Name is required"
+  },
+  {
+    "TenCa": "Checkout_Loi_ThieuMaBuuChinh",
+    "Nhom": "loi",
+    "Ten": "John",
+    "Ho": "Doe",
+    "MaBuuChinh": "",
+    "ThongBaoLoi": "Error: Postal Code is required"
+  },
+  {
+    "TenCa": "Checkout_Loi_ThieuTatCa",
+    "Nhom": "loi",
+    "Ten": "",
+    "Ho": "",
+    "MaBuuChinh": "",
+    "ThongBaoLoi": "Error: First Name is required"
+  }
+]

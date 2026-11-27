@@ -31,7 +31,8 @@ namespace FirstTests.Pages
         // [Lab 7] Bấm Checkout và chuyển sang trang nhập thông tin thanh toán
         public CheckoutPage BamThanhToan()
         {
-            TimCoTheBam(nutThanhToan).Click();
+            // [Lab 8] Hiệu ứng chứng minh click đã ăn: URL đã sang bước nhập thông tin
+            ClickChoDenKhi(nutThanhToan, d => d.Url.Contains("checkout-step-one.html"));
 
             return new CheckoutPage(driver);
         }

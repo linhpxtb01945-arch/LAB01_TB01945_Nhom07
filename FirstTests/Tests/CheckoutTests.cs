@@ -1,4 +1,6 @@
+using System.Text.Json;
 using FirstTests.Core;
+using FirstTests.Data;
 using FirstTests.Pages;
 using NUnit.Framework;
 
@@ -7,12 +9,38 @@ namespace FirstTests.Tests
     [Category("Checkout")]
     public class CheckoutTests : BaseTest
     {
+        // Dữ liệu ca BIÊN và ca LỖI nằm trong Data/checkout_cases.json:
+        // thêm một ca chỉ cần thêm một khối JSON, không phải viết thêm code.
+        private static IEnumerable<TestCaseData> DocCa(string nhom)
+        {
+            // AppContext.BaseDirectory trỏ đúng bin/Debug/..., nơi csproj đã chép file JSON ra
+            string duongDan = Path.Combine(AppContext.BaseDirectory, "Data", "checkout_cases.json");
+
+            var tuyChon = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+            List<CheckoutCase> boDuLieu =
+                JsonSerializer.Deserialize<List<CheckoutCase>>(File.ReadAllText(duongDan), tuyChon)
+                ?? throw new InvalidOperationException("checkout_cases.json rỗng hoặc sai định dạng");
+
+            foreach (CheckoutCase ca in boDuLieu.Where(c => c.Nhom == nhom))
+            {
+                TestCaseData du = nhom == "loi"
+                    ? new TestCaseData(ca.Ten, ca.Ho, ca.MaBuuChinh, ca.ThongBaoLoi)
+                    : new TestCaseData(ca.Ten, ca.Ho, ca.MaBuuChinh);
+
+                yield return du.SetName(ca.TenCa);
+            }
+        }
+
+        private static IEnumerable<TestCaseData> CaBien() => DocCa("bien");
+
+        private static IEnumerable<TestCaseData> CaLoi() => DocCa("loi");
+
         // Bước chuẩn bị chung: đăng nhập -> thêm balo -> mở giỏ -> bấm Checkout
         // Tái dùng LoginPage, InventoryPage, CartPage; test KHÔNG chạm vào driver.
         private CheckoutPage DenTrangThongTin()
         {
             return new LoginPage(driver)
-                .DangNhap("standard_user", "secret_sauce")
+                .DangNhap(cfg.TaiKhoan, cfg.MatKhau)
                 .ThemBaloVaoGio()
                 .MoGioHang()
                 .BamThanhToan();
@@ -37,8 +65,7 @@ namespace FirstTests.Tests
         }
 
         // CA BIÊN: dữ liệu ngắn nhất / có ký tự đặc biệt và tiếng Việt vẫn được chấp nhận
-        [TestCase("A", "B", "1", TestName = "Checkout_Bien_MotKyTu")]
-        [TestCase("Nguyễn @#$", "Văn A %^&", "70000", TestName = "Checkout_Bien_KyTuDacBietTiengViet")]
+        [TestCaseSource(nameof(CaBien))]
         public void Checkout_DuLieuBien_VanSangBuocXacNhan(string ten, string ho, string ma)
         {
             CheckoutPage trang = DenTrangThongTin()
@@ -50,10 +77,7 @@ namespace FirstTests.Tests
         }
 
         // CA LỖI: thiếu thông tin -> đúng thông báo, vẫn ở bước nhập
-        [TestCase("",     "Doe", "10000", "Error: First Name is required",  TestName = "Checkout_Loi_ThieuTen")]
-        [TestCase("John", "",    "10000", "Error: Last Name is required",   TestName = "Checkout_Loi_ThieuHo")]
-        [TestCase("John", "Doe", "",      "Error: Postal Code is required", TestName = "Checkout_Loi_ThieuMaBuuChinh")]
-        [TestCase("",     "",    "",      "Error: First Name is required",  TestName = "Checkout_Loi_ThieuTatCa")]
+        [TestCaseSource(nameof(CaLoi))]
         public void Checkout_ThieuThongTin_HienLoiDung(string ten, string ho, string ma, string loiMongDoi)
         {
             CheckoutPage trang = DenTrangThongTin()

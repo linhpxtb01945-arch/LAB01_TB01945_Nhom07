@@ -1,0 +1,48 @@
+name: Chay test tu dong
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    # Project nằm trong thư mục con FirstTests nên mọi lệnh "run" chạy ở đó
+    defaults:
+      run:
+        working-directory: FirstTests
+
+    env:
+      CI: 'true'
+      TEST_Headless: 'true'          # ghi đè appsettings.json: CI bắt buộc chạy ẩn
+      TEST_TimeoutSeconds: '30'      # máy ảo CI chậm hơn máy cá nhân
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Khoi phuc goi phu thuoc
+        run: dotnet restore FirstTests.csproj
+
+      - name: Chay toan bo test
+        run: dotnet test FirstTests.csproj --no-restore --logger "trx;LogFileName=ketqua.trx" --results-directory ./ketqua
+
+      # if: always() để vẫn lưu kết quả khi test RỚT (lúc đó mới cần xem nhất)
+      - name: Luu ket qua (trx, file Excel test case, anh chup khi rot)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ket-qua-test
+          path: |
+            FirstTests/ketqua
+            FirstTests/reports
+            FirstTests/screenshots
+          if-no-files-found: ignore

@@ -1,0 +1,92 @@
+{
+  "Login_Success": {
+    "MoTa": "Đăng nhập thành công bằng tài khoản chuẩn",
+    "Buoc": "1. Mở trang đăng nhập SauceDemo\n2. Nhập tài khoản standard_user và mật khẩu hợp lệ\n3. Bấm Login",
+    "KetQuaMongDoi": "Chuyển sang trang có URL chứa inventory.html"
+  },
+  "Login_LockedOutUser": {
+    "MoTa": "Đăng nhập bằng tài khoản bị khóa",
+    "Buoc": "1. Mở trang đăng nhập\n2. Nhập locked_out_user và mật khẩu hợp lệ\n3. Bấm Login",
+    "KetQuaMongDoi": "Hiện thông báo \"Epic sadface: Sorry, this user has been locked out.\" và vẫn ở trang đăng nhập"
+  },
+  "GetProductInformation": {
+    "MoTa": "Lấy tên và giá của 6 sản phẩm trên trang Products",
+    "Buoc": "1. Đăng nhập standard_user\n2. Chờ danh sách sản phẩm tải đủ\n3. Đọc tên và giá từng sản phẩm",
+    "KetQuaMongDoi": "Có đúng 6 sản phẩm, tên không rỗng, giá bắt đầu bằng $, có Sauce Labs Backpack"
+  },
+  "AddProductToCart": {
+    "MoTa": "Thêm Sauce Labs Backpack vào giỏ và kiểm tra giỏ hàng",
+    "Buoc": "1. Đăng nhập standard_user\n2. Bấm Add to cart ở Sauce Labs Backpack\n3. Kiểm tra số trên biểu tượng giỏ\n4. Mở giỏ hàng",
+    "KetQuaMongDoi": "Biểu tượng giỏ hiện 1; trong giỏ có sản phẩm Sauce Labs Backpack"
+  },
+  "POM_Login_Success": {
+    "MoTa": "Đăng nhập thành công bằng Page Object",
+    "Buoc": "1. Mở trang đăng nhập\n2. Dùng LoginPage.DangNhap với tài khoản chuẩn",
+    "KetQuaMongDoi": "Trang Products hiển thị"
+  },
+  "POM_CheckProductCount": {
+    "MoTa": "Kiểm tra số lượng sản phẩm",
+    "Buoc": "1. Đăng nhập standard_user\n2. Đếm sản phẩm trên trang Products",
+    "KetQuaMongDoi": "Có đúng 6 sản phẩm"
+  },
+  "POM_GetProductNames": {
+    "MoTa": "Lấy danh sách tên sản phẩm",
+    "Buoc": "1. Đăng nhập standard_user\n2. Đọc tên các sản phẩm",
+    "KetQuaMongDoi": "Có 6 tên sản phẩm, trong đó có Sauce Labs Backpack"
+  },
+  "OpenSauceDemo_CheckPageTitle": {
+    "MoTa": "Kiểm tra tiêu đề trình duyệt của trang chủ",
+    "Buoc": "1. Mở trang SauceDemo\n2. Đọc tiêu đề tab trình duyệt",
+    "KetQuaMongDoi": "Tiêu đề là \"Swag Labs\""
+  },
+  "B1_SapXepPriceLowToHigh_GiaTangDan": {
+    "MoTa": "Sắp xếp sản phẩm theo giá thấp đến cao",
+    "Buoc": "1. Đăng nhập standard_user\n2. Chọn sắp xếp \"Price (low to high)\"\n3. Đọc danh sách giá",
+    "KetQuaMongDoi": "Có 6 giá và danh sách giá tăng dần"
+  },
+  "A2_CoExplicitWait_Pass": {
+    "MoTa": "Dùng Explicit Wait đợi nội dung tải động",
+    "Buoc": "1. Mở trang Dynamic Loading (the-internet)\n2. Bấm Start\n3. Chờ kết quả xuất hiện",
+    "KetQuaMongDoi": "Hiện chữ \"Hello World!\""
+  },
+  "C1_JsAlert_Accept": {
+    "MoTa": "Xử lý JS Alert: chấp nhận",
+    "Buoc": "1. Mở trang JavaScript Alerts\n2. Bấm JS Alert\n3. Đọc nội dung cảnh báo rồi bấm OK",
+    "KetQuaMongDoi": "Nội dung cảnh báo \"I am a JS Alert\"; kết quả \"You successfully clicked an alert\""
+  },
+  "C2_JsConfirm_Dismiss": {
+    "MoTa": "Xử lý JS Confirm: hủy",
+    "Buoc": "1. Mở trang JavaScript Alerts\n2. Bấm JS Confirm\n3. Đọc nội dung rồi bấm Cancel",
+    "KetQuaMongDoi": "Nội dung \"I am a JS Confirm\"; kết quả \"You clicked: Cancel\""
+  },
+  "C3_JsPrompt_SendKeysAndAccept": {
+    "MoTa": "Xử lý JS Prompt: nhập chữ rồi chấp nhận",
+    "Buoc": "1. Mở trang JavaScript Alerts\n2. Bấm JS Prompt\n3. Nhập \"Xin chao Selenium\" rồi bấm OK",
+    "KetQuaMongDoi": "Nội dung \"I am a JS prompt\"; kết quả \"You entered: Xin chao Selenium\""
+  },
+  "C4_Iframe_GoChuVaoTrinhSoanThao": {
+    "MoTa": "Gõ chữ vào trình soạn thảo nằm trong iframe",
+    "Buoc": "1. Mở trang iFrame\n2. Chuyển vào iframe\n3. Gõ nội dung\n4. Quay ra khỏi iframe",
+    "KetQuaMongDoi": "Nội dung trong iframe đúng với chữ đã gõ; ra ngoài tìm được tiêu đề trang chính"
+  },
+  "DangNhap_TuFileJson": {
+    "MoTa": "Đăng nhập theo dữ liệu trong users.json — {3}",
+    "Buoc": "1. Mở trang đăng nhập\n2. Nhập tài khoản và mật khẩu lấy từ users.json\n3. Bấm Login",
+    "KetQuaMongDoi": "{2?Đăng nhập thành công, hiện trang Products|Đăng nhập không thành công, không vào được trang Products}"
+  },
+  "Checkout_ThongTinHopLe_DatHangThanhCong": {
+    "MoTa": "Luồng đặt hàng trọn vẹn với thông tin hợp lệ",
+    "Buoc": "1. Đăng nhập standard_user\n2. Thêm Sauce Labs Backpack vào giỏ\n3. Mở giỏ hàng, bấm Checkout\n4. Nhập John / Doe / 10000, bấm Continue\n5. Bấm Finish",
+    "KetQuaMongDoi": "Sang bước xác nhận; trang hoàn tất có tiêu đề \"Checkout: Complete!\" và lời \"Thank you for your order!\""
+  },
+  "Checkout_DuLieuBien_VanSangBuocXacNhan": {
+    "MoTa": "Checkout với dữ liệu biên (ngắn nhất, ký tự đặc biệt, tiếng Việt)",
+    "Buoc": "1. Đăng nhập, thêm sản phẩm, mở giỏ, bấm Checkout\n2. Nhập Tên / Họ / Mã bưu chính theo dữ liệu đầu vào\n3. Bấm Continue",
+    "KetQuaMongDoi": "Hệ thống chấp nhận dữ liệu và sang bước xác nhận (Checkout: Overview)"
+  },
+  "Checkout_ThieuThongTin_HienLoiDung": {
+    "MoTa": "Checkout khi để trống thông tin bắt buộc",
+    "Buoc": "1. Đăng nhập, thêm sản phẩm, mở giỏ, bấm Checkout\n2. Nhập thông tin theo dữ liệu đầu vào (có ô để trống)\n3. Bấm Continue",
+    "KetQuaMongDoi": "Hiện thông báo \"{3}\" và vẫn ở bước nhập thông tin"
+  }
+}

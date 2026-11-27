@@ -1,63 +1,102 @@
-LAB 02 – SELENIUM WEBDRIVER CƠ BẢN
-Họ và tên: Phùng Xuân Linh
-Mã sinh viên: TB01945
-Nhóm: 07
+# FirstTests — Framework kiểm thử tự động cho SauceDemo
 
-A. LOCATOR ANALYSIS
-Website kiểm thử: https://www.saucedemo.com/
+[![Chay test tu dong](https://github.com/linhpxtb01945-arch/LAB01_TB01945_Nhom07/actions/workflows/tests.yml/badge.svg)](https://github.com/linhpxtb01945-arch/LAB01_TB01945_Nhom07/actions/workflows/tests.yml)
 
-1. Username
-Locator 1: By.Id("user-name")
-Locator 2: By.Name("user-name")
-Locator được chọn: By.Id("user-name")
-Lý do: ID xác định trực tiếp phần tử, ngắn gọn và dễ sử dụng.
-2. Password
-Locator 1: By.Id("password")
-Locator 2: By.Name("password")
-Locator được chọn: By.Id("password")
-Lý do: ID rõ ràng, dễ xác định và sử dụng trong Selenium.
-3. Login Button
-Locator 1: By.Id("login-button")
-Locator 2: By.Name("login-button")
-Locator được chọn: By.Id("login-button")
-Lý do: ID duy nhất, giúp xác định chính xác nút đăng nhập.
-4. Product Name
-Locator 1: By.ClassName("inventory_item_name")
-Locator 2: By.CssSelector("[data-test='inventory-item-name']")
-Locator được chọn: By.CssSelector("[data-test='inventory-item-name']")
-Lý do: Thuộc tính data-test được thiết kế để hỗ trợ kiểm thử, giúp locator dễ đọc và ổn định.
-5. Product Price
-Locator 1: By.ClassName("inventory_item_price")
-Locator 2: By.CssSelector("[data-test='inventory-item-price']")
-Locator được chọn: By.CssSelector("[data-test='inventory-item-price']")
-Lý do: Thuộc tính data-test giúp xác định chính xác phần tử giá sản phẩm.
-B. SCREENSHOTS – LOCATOR VERIFICATION
-Chèn ảnh kết quả kiểm tra locator bằng DevTools Ctrl + F tại đây.
+Framework kiểm thử giao diện tự động (end-to-end) cho website [saucedemo.com](https://www.saucedemo.com/), viết bằng C# / .NET 10 / NUnit / Selenium WebDriver theo mô hình Page Object Model. Mỗi lần chạy test, framework tự xuất một **file Excel** liệt kê test case và kết quả PASS/FAIL.
 
-Ảnh A1: Username.
-Ảnh A2: Password.
-Ảnh A3: Login Button.
-Ảnh A4: Product Name.
-Ảnh A5: Product Price.
-D. AI INTEGRATION
-1. Element được chọn
-Tên phần tử: Nút Add to cart của sản phẩm Sauce Labs Backpack.
+## Công nghệ sử dụng
 
-2. HTML của phần tử
-Dán nội dung outerHTML đã sao chép từ DevTools vào đây.
+- **.NET 10, C#, NUnit 4** — chạy test; dữ liệu nạp qua `[TestCaseSource]`
+- **Selenium WebDriver 4** — điều khiển trình duyệt
+- **Page Object Model** — `BasePage`, `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage`, ...
+- **Đa trình duyệt** — Chrome / Firefox / Edge, chọn trong cấu hình
+- **Cấu hình tách file** — `appsettings.json` (URL, trình duyệt, timeout, headless, tài khoản demo); ghi đè được bằng biến môi trường `TEST_...`
+- **Data-Driven** — dữ liệu test nằm trong `users.json` và `checkout_cases.json`
+- **Chạy song song** — theo class (`ParallelScope.Fixtures`, tối đa 4 luồng)
+- **Logging và báo cáo** — nhật ký có giờ và số luồng, ảnh chụp tự động khi test rớt, báo cáo `.trx`, file Excel test case (ClosedXML)
+- **CI** — GitHub Actions chạy toàn bộ test khi push và khi mở Pull Request vào `main`
 
-3. Prompt sử dụng AI
-Dựa vào đoạn HTML của nút Add to cart, hãy đề xuất hai locator Selenium bằng C#. Ưu tiên sử dụng ID hoặc thuộc tính data-test. Giải thích locator nào ổn định và phù hợp hơn khi viết kiểm thử tự động.
+## Cấu trúc thư mục
 
-4. Kết quả AI đề xuất
-Locator 1: By.Id("add-to-cart-sauce-labs-backpack")
-Locator được chọn: By.Id("add-to-cart-sauce-labs-backpack")
-5. Kiểm tra locator
-Sử dụng DevTools Ctrl + F để kiểm tra locator:
+```text
+LAB01_TB01945_Nhom07/
+├── .github/workflows/tests.yml   # CI: chạy test tự động
+├── docs/                         # Tài liệu: hướng dẫn, thẩm định AI
+└── FirstTests/
+    ├── Config/                   # appsettings.json, ConfigReader, TestConfig
+    ├── Core/                     # BaseTest (mở/đóng driver, ghi kết quả), DriverFactory
+    ├── Pages/                    # Page Object: BasePage (hàm chờ), LoginPage, ...
+    ├── Data/                     # users.json, checkout_cases.json, testcase_info.json
+    ├── Utilities/                # Log, ScreenshotHelper, TestCaseExcelExporter
+    ├── Tests/                    # Các lớp test (chỉ kế thừa BaseTest)
+    ├── Tools/                    # trx-to-html.ps1: đổi .trx thành báo cáo HTML
+    ├── AssemblyInfo.cs           # Bật chạy song song
+    └── RunReportSetup.cs         # Cuối lần chạy: xuất file Excel test case
+```
 
-#add-to-cart-sauce-labs-backpack
+## Cách chạy
 
-Kết quả mong đợi: 1 of 1.
+Yêu cầu: **.NET SDK 10** và **Google Chrome** (hoặc Firefox / Edge). Selenium tự tải driver phù hợp.
 
-6. Nhận xét
-AI đề xuất locator sử dụng ID cho nút Add to cart. Đây là locator ngắn gọn và dễ sử dụng trong Selenium. Sau khi kiểm tra bằng DevTools, có thể xác định locator có tìm đúng phần tử hay không. Việc sử dụng AI giúp tiết kiệm thời gian và hỗ trợ lựa chọn locator phù hợp hơn.
+```powershell
+git clone https://github.com/linhpxtb01945-arch/LAB01_TB01945_Nhom07.git
+cd LAB01_TB01945_Nhom07/FirstTests
+dotnet restore
+dotnet test
+```
+
+Chạy riêng một nhóm test:
+
+```powershell
+dotnet test --filter "Category=Smoke"
+dotnet test --filter "Category=Checkout"
+```
+
+Xuất báo cáo `.trx` như trên CI:
+
+```powershell
+dotnet test --logger "trx;LogFileName=ketqua.trx" --results-directory ./ketqua
+```
+
+Đổi trình duyệt hoặc chế độ chạy ẩn mà không sửa file:
+
+```powershell
+$env:TEST_Browser = "firefox"
+$env:TEST_Headless = "false"
+dotnet test
+```
+
+## File Excel test case
+
+Sau mỗi lần `dotnet test`, file Excel được tạo trong `FirstTests/reports/`:
+
+- `TestCases_<ngày>_<giờ>.xlsx` — bản lưu theo từng lần chạy
+- `TestCases_MoiNhat.xlsx` — luôn là lần chạy gần nhất
+
+File có 2 sheet: **TestCases** (mã TC, nhóm, mô tả, các bước, dữ liệu đầu vào, kết quả mong đợi, kết quả thực tế, PASS/FAIL, thời gian) và **TongHop** (tổng số ca, tỷ lệ đạt, thống kê theo nhóm). Phần mô tả bước và kết quả mong đợi lấy từ `Data/testcase_info.json`; thêm test mới thì thêm một mục vào file này.
+
+Trên CI, thư mục `reports/` được lưu thành artifact `ket-qua-test` của mỗi lần chạy workflow.
+
+## Ảnh minh họa
+
+Báo cáo test:
+
+![Bao cao test](FirstTests/screenshots/Lab08_bao_cao_test.png)
+
+File Excel test case:
+
+![File Excel test case](FirstTests/screenshots/Lab08_bao_cao_excel.png)
+
+CI chạy trên GitHub Actions:
+
+![CI xanh](FirstTests/screenshots/Lab08_ci_xanh.png)
+
+## Phần dùng AI
+
+AI được dùng để sinh bộ test case và code Page Object (Lab 7). Mọi kết quả đều được đối chiếu với trang thật trước khi giữ lại. Xem [README_Lab07.md](FirstTests/README_Lab07.md) và [docs/THAM_DINH_AI.md](docs/THAM_DINH_AI.md).
+
+## Ghi chú
+
+Dự án phục vụ học tập môn SOF3091 — Kiểm thử nâng cao cùng AI (.NET), FPT Polytechnic. Trang saucedemo.com là môi trường demo công khai cho phép kiểm thử. Tài khoản trong cấu hình là tài khoản demo do chính trang này công bố, không phải thông tin bí mật.
+
+Tác giả: Phùng Xuân Linh — Nhóm 07.

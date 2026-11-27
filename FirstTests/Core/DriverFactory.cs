@@ -26,9 +26,21 @@ public static class DriverFactory
     private static ChromeOptions TaoOptionsChrome(TestConfig cfg)
     {
         var options = new ChromeOptions();
-        if (cfg.Headless) options.AddArgument("--headless=new");   // Chrome: có "=new"
+
+        // [Lab 8] GitHub Actions tự đặt CI=true: ép chạy headless và thêm cờ cho máy ảo Linux
+        bool chayTrenCi = Environment.GetEnvironmentVariable("CI") == "true";
+
+        if (cfg.Headless || chayTrenCi) options.AddArgument("--headless=new");   // Chrome: có "=new"
         options.AddArgument($"--window-size={cfg.WindowWidth},{cfg.WindowHeight}");
         options.AddArgument("--disable-notifications");
+
+        if (chayTrenCi)
+        {
+            options.AddArgument("--no-sandbox");              // runner CI không cho sandbox của Chrome
+            options.AddArgument("--disable-dev-shm-usage");   // /dev/shm trên runner quá nhỏ
+            options.AddArgument("--disable-gpu");
+        }
+
         return options;
     }
 

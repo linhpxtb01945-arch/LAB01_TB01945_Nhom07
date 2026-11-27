@@ -12,7 +12,7 @@ namespace FirstTests.Tests
         {
             // Nối chuỗi: đăng nhập -> sắp xếp giá thấp đến cao -> lấy danh sách giá
             List<decimal> gia = new LoginPage(driver)
-                .DangNhap("standard_user", "secret_sauce")
+                .DangNhap(cfg.TaiKhoan, cfg.MatKhau)
                 .SapXep("lohi")
                 .LayDanhSachGia();
 

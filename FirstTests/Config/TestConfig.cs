@@ -10,4 +10,8 @@ public class TestConfig
     public bool   Headless       { get; set; }
     public int    WindowWidth    { get; set; } = 1920;
     public int    WindowHeight   { get; set; } = 1080;
+
+    // [Lab 8] Tài khoản demo công khai của saucedemo, tách khỏi code test
+    public string TaiKhoan       { get; set; } = "standard_user";
+    public string MatKhau        { get; set; } = "secret_sauce";
 }

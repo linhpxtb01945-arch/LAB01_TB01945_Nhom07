@@ -16,7 +16,7 @@ namespace FirstTests.Tests
         public void Login_Success()
         {
             InventoryPage inventoryPage =
-                loginPage.DangNhap("standard_user", "secret_sauce");
+                loginPage.DangNhap(cfg.TaiKhoan, cfg.MatKhau);
 
             // Kiểm tra URL sau khi đăng nhập
             Assert.That(
@@ -57,7 +57,7 @@ namespace FirstTests.Tests
         public void GetProductInformation()
         {
             InventoryPage inventoryPage =
-                loginPage.DangNhap("standard_user", "secret_sauce");
+                loginPage.DangNhap(cfg.TaiKhoan, cfg.MatKhau);
 
             // Chờ danh sách sản phẩm tải xong rồi lấy tên và giá
             List<SanPham> sanPhams = inventoryPage.LayDanhSachSanPham(6);
@@ -90,7 +90,7 @@ namespace FirstTests.Tests
         {
             // Bước 1: Đăng nhập
             InventoryPage inventoryPage =
-                loginPage.DangNhap("standard_user", "secret_sauce");
+                loginPage.DangNhap(cfg.TaiKhoan, cfg.MatKhau);
 
             // Bước 2: Thêm Sauce Labs Backpack vào giỏ
             inventoryPage.ThemBaloVaoGio();

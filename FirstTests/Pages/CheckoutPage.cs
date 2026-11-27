@@ -52,7 +52,11 @@ namespace FirstTests.Pages
         // Bấm Continue và ở lại đối tượng này (kết quả là sang bước 2 hoặc hiện lỗi)
         public CheckoutPage BamTiepTuc()
         {
-            TimCoTheBam(nutTiepTuc).Click();
+            // [Lab 8] Hiệu ứng hợp lệ có HAI khả năng: sang bước xác nhận, hoặc ở lại và báo lỗi thiếu trường
+            ClickChoDenKhi(
+                nutTiepTuc,
+                d => d.Url.Contains("checkout-step-two.html") || d.FindElements(thongBaoLoi).Count > 0
+            );
 
             return this;
         }
@@ -79,8 +83,8 @@ namespace FirstTests.Pages
         // Bấm Finish rồi chờ trang hoàn tất tải xong (tránh đọc nhầm tiêu đề trang cũ)
         public CheckoutPage HoanTat()
         {
-            TimCoTheBam(nutHoanTat).Click();
-            wait.Until(d => d.Url.Contains("checkout-complete.html"));
+            // [Lab 8] ClickChoDenKhi đã chờ tới khi URL sang trang hoàn tất
+            ClickChoDenKhi(nutHoanTat, d => d.Url.Contains("checkout-complete.html"));
 
             return this;
         }
@@ -111,9 +115,8 @@ namespace FirstTests.Pages
                 return;
             }
 
-            var o = Tim(oNhap);
-            o.Clear();
-            o.SendKeys(giaTri);
+            // [Lab 8] NhapChu (BasePage) gõ rồi kiểm tra ô đã nhận đúng giá trị
+            NhapChu(oNhap, giaTri);
         }
     }
 }

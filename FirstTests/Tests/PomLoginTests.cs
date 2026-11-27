@@ -18,7 +18,7 @@ namespace FirstTests.Tests
         public void POM_Login_Success()
         {
             InventoryPage inventoryPage = loginPage
-                .DangNhap("standard_user", "secret_sauce");
+                .DangNhap(cfg.TaiKhoan, cfg.MatKhau);
 
             Assert.That(
                 inventoryPage.DaHienThi(),
@@ -34,7 +34,7 @@ namespace FirstTests.Tests
         public void POM_CheckProductCount()
         {
             InventoryPage inventoryPage = loginPage
-                .DangNhap("standard_user", "secret_sauce");
+                .DangNhap(cfg.TaiKhoan, cfg.MatKhau);
 
             int soLuong = inventoryPage.SoSanPham();
 
@@ -52,7 +52,7 @@ namespace FirstTests.Tests
         public void POM_GetProductNames()
         {
             InventoryPage inventoryPage = loginPage
-                .DangNhap("standard_user", "secret_sauce");
+                .DangNhap(cfg.TaiKhoan, cfg.MatKhau);
 
             List<string> danhSachTen =
                 inventoryPage.LayDanhSachTen();

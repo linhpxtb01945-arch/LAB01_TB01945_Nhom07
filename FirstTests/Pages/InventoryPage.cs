@@ -140,7 +140,8 @@ namespace FirstTests.Pages
         // Thêm Sauce Labs Backpack vào giỏ và ở lại trang này
         public InventoryPage ThemBaloVaoGio()
         {
-            TimCoTheBam(nutThemBalo).Click();
+            // [Lab 8] Hiệu ứng chứng minh click đã ăn: biểu tượng giỏ hàng hiện số lượng
+            ClickChoDenKhi(nutThemBalo, d => d.FindElements(huyHieuGioHang).Count > 0);
 
             return this;
         }
@@ -159,7 +160,8 @@ namespace FirstTests.Pages
         // Mở giỏ hàng và chuyển sang trang giỏ hàng
         public CartPage MoGioHang()
         {
-            Tim(lienKetGioHang).Click();
+            // [Lab 8] Hiệu ứng chứng minh click đã ăn: URL đã sang trang giỏ hàng
+            ClickChoDenKhi(lienKetGioHang, d => d.Url.Contains("cart.html"));
 
             return new CartPage(driver);
         }

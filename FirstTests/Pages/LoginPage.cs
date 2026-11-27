@@ -50,9 +50,23 @@ namespace FirstTests.Pages
 
         private void NhapThongTinVaBamDangNhap(string taiKhoan, string matKhau)
         {
-            Tim(oTaiKhoan).SendKeys(taiKhoan);
-            Tim(oMatKhau).SendKeys(matKhau);
-            TimCoTheBam(nutLogin).Click();
+            // [Lab 8] Ô rỗng thì bỏ trống (ca biên); ô có chữ thì nhập rồi kiểm tra đã nhận đúng
+            if (!string.IsNullOrEmpty(taiKhoan))
+            {
+                NhapChu(oTaiKhoan, taiKhoan);
+            }
+
+            if (!string.IsNullOrEmpty(matKhau))
+            {
+                NhapChu(oMatKhau, matKhau);
+            }
+
+            // Hiệu ứng hợp lệ có HAI khả năng: vào trang sản phẩm, hoặc ở lại và báo lỗi.
+            // Ca đăng nhập thất bại cũng là KẾT QUẢ, không phải sự cố.
+            ClickChoDenKhi(
+                nutLogin,
+                d => d.Url.Contains("inventory.html") || d.FindElements(thongBaoLoi).Count > 0
+            );
         }
     }
 }
