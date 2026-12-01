@@ -13,6 +13,6 @@ public class SauceDemoPageTests : BaseTest
         string title = new LoginPage(driver).LayTieuDeTrinhDuyet();
 
         TestContext.WriteLine("Page title: " + title);
-        Assert.That(title, Is.EqualTo("Swag Labs SAI"));
+        Assert.That(title, Is.EqualTo("Swag Labs"));
     }
 }
