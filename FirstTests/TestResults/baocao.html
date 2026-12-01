@@ -35,7 +35,7 @@ h1 { margin: 7px 0 6px; font-size: 30px; letter-spacing: -.6px; }
 .failed-card .card-value { color: #d33b43; }
 .other-card .card-value { color: #64748b; }
 .progress-wrap { background: #e8edf5; height: 7px; border-radius: 20px; margin-top: 14px; overflow: hidden; }
-.progress { height: 100%; width: 88.9%; background: #20a464; border-radius: 20px; }
+.progress { height: 100%; width: 94.1%; background: #20a464; border-radius: 20px; }
 .panel {
   background: #fff; border: 1px solid #e7eaf1; border-radius: 14px;
   box-shadow: 0 4px 14px rgba(20, 35, 70, .04); overflow: hidden;
@@ -88,23 +88,23 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; color: #9f2830; font: 12px
     <div>
       <div class="eyebrow">FirstTests · Test Runner</div>
       <h1>Báo cáo kiểm thử</h1>
-      <div class="subtitle">Thời điểm chạy: 20/11/2026 18:29:27 &nbsp;·&nbsp; Tổng thời gian: 00:02:41</div>
+      <div class="subtitle">Thời điểm chạy: 01/12/2026 08:28:07 &nbsp;·&nbsp; Tổng thời gian: 00:01:32</div>
     </div>
   </header>
 
   <section class="summary">
     <div class="card total">
       <div class="card-label">Tổng số ca</div>
-      <div class="card-value">27</div>
+      <div class="card-value">34</div>
       <div class="progress-wrap"><div class="progress"></div></div>
     </div>
     <div class="card passed-card">
       <div class="card-label">Đạt (Passed)</div>
-      <div class="card-value">24</div>
+      <div class="card-value">32</div>
     </div>
     <div class="card failed-card">
       <div class="card-label">Không đạt (Failed)</div>
-      <div class="card-value">1</div>
+      <div class="card-value">0</div>
     </div>
     <div class="card other-card">
       <div class="card-label">Khác / Bỏ qua</div>
@@ -121,39 +121,42 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; color: #9f2830; font: 12px
       <table>
         <thead><tr><th>Class</th><th>Ca kiểm thử</th><th>Kết quả</th><th>Thời gian</th></tr></thead>
         <tbody id="testRows">
-          <tr class='passed'><td class='class-name'>FirstTests.Tests.AlertIframeTests</td><td class='test-name'>C1_JsAlert_Accept</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:10.4825890</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.AlertIframeTests</td><td class='test-name'>C2_JsConfirm_Dismiss</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:10.4746170</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.AlertIframeTests</td><td class='test-name'>C3_JsPrompt_SendKeysAndAccept</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:09.7400680</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.AlertIframeTests</td><td class='test-name'>C4_Iframe_GoChuVaoTrinhSoanThao</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:14.6245280</td></tr>
-<tr class='failed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_01_standard_user</td><td><span class='status failed'>Không đạt</span></td><td class='duration'>00:00:03.8463670</td></tr>
-<tr class='error-row'><td colspan='4'><details><summary>Chi tiết lỗi</summary><pre>T&#224;i khoản chuẩn — luồng thuận
-Assert.That(trangSanPham.DaHienThi(), Is.EqualTo(mongDoiThanhCong))
-  Expected: False
-  But was:  True</pre></details></td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_02_locked_out_user</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:06.4696190</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_03_problem_user</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:03.3569210</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_04_trong</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:06.4626720</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_05_standard_user</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:06.3357810</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_06_khong_ton_tai</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:06.5020070</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_07__standard_user_</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:06.4005320</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_08_ky_tu_dac_biet</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:06.3033469</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_09_chuoi_dai</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:07.0685780</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_10_STANDARD_USER</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:06.5858060</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_11_visual_user</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:03.5159890</td></tr>
-<tr class='other'><td class='class-name'>FirstTests.Tests.DynamicLoadingTests</td><td class='test-name'>A1_KhongWait_RotNoSuchElement</td><td><span class='status other'>Chưa chạy</span></td><td class='duration'>00:00:00.0003880</td></tr>
+          <tr class='passed'><td class='class-name'>FirstTests.Tests.AlertIframeTests</td><td class='test-name'>C1_JsAlert_Accept</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:11.0934240</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.AlertIframeTests</td><td class='test-name'>C2_JsConfirm_Dismiss</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:09.4205760</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.AlertIframeTests</td><td class='test-name'>C3_JsPrompt_SendKeysAndAccept</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:12.8235150</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.AlertIframeTests</td><td class='test-name'>C4_Iframe_GoChuVaoTrinhSoanThao</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:13.3550670</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.CheckoutTests</td><td class='test-name'>Checkout_Bien_KyTuDacBietTiengViet</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:08.1991740</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.CheckoutTests</td><td class='test-name'>Checkout_Bien_MotKyTu</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:05.3502190</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.CheckoutTests</td><td class='test-name'>Checkout_Loi_ThieuHo</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:15.2279680</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.CheckoutTests</td><td class='test-name'>Checkout_Loi_ThieuMaBuuChinh</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:11.8395900</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.CheckoutTests</td><td class='test-name'>Checkout_Loi_ThieuTatCa</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:08.5866770</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.CheckoutTests</td><td class='test-name'>Checkout_Loi_ThieuTen</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:12.0736170</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.CheckoutTests</td><td class='test-name'>Checkout_ThongTinHopLe_DatHangThanhCong</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:09.6419230</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_01_standard_user</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:04.6810230</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_02_locked_out_user</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:09.4884000</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_03_problem_user</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:07.4550900</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_04_trong</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:12.3046560</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_05_standard_user</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:12.2804110</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_06_khong_ton_tai</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:15.0459010</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_07__standard_user_</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:10.0483950</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_08_ky_tu_dac_biet</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:05.8642300</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_09_chuoi_dai</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:05.7218150</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_10_STANDARD_USER</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:05.2573750</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.DataDrivenLoginTests</td><td class='test-name'>DangNhap_11_visual_user</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:02.4025000</td></tr>
+<tr class='other'><td class='class-name'>FirstTests.Tests.DynamicLoadingTests</td><td class='test-name'>A1_KhongWait_RotNoSuchElement</td><td><span class='status other'>Chưa chạy</span></td><td class='duration'>00:00:00.0031189</td></tr>
 <tr class='error-row'><td colspan='4'><details><summary>Chi tiết lỗi</summary><pre>Bước 1: cố &#253; rớt để chụp ảnh minh chứng Phần A</pre></details></td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.DynamicLoadingTests</td><td class='test-name'>A2_CoExplicitWait_Pass</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:14.8522660</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.LoginTests</td><td class='test-name'>AddProductToCart</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:03.6753990</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.LoginTests</td><td class='test-name'>GetProductInformation</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:03.8299500</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.LoginTests</td><td class='test-name'>Login_LockedOutUser</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:06.6260210</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.LoginTests</td><td class='test-name'>Login_Success</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:04.6419840</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.PomLoginTests</td><td class='test-name'>POM_CheckProductCount</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:04.2726290</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.PomLoginTests</td><td class='test-name'>POM_GetProductNames</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:03.8543830</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.PomLoginTests</td><td class='test-name'>POM_Login_Success</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:03.6526100</td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.SauceDemoPageTests</td><td class='test-name'>OpenSauceDemo_CheckPageTitle</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:03.1536250</td></tr>
-<tr class='other'><td class='class-name'>FirstTests.Tests.ScreenshotDemoTests</td><td class='test-name'>D1_CoY_LamRot_DeChupAnh</td><td><span class='status other'>Chưa chạy</span></td><td class='duration'>00:00:00.0000600</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.DynamicLoadingTests</td><td class='test-name'>A2_CoExplicitWait_Pass</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:13.3679670</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.LoginTests</td><td class='test-name'>AddProductToCart</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:08.1262650</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.LoginTests</td><td class='test-name'>GetProductInformation</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:11.9660250</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.LoginTests</td><td class='test-name'>Login_LockedOutUser</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:08.0162890</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.LoginTests</td><td class='test-name'>Login_Success</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:06.2576770</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.PomLoginTests</td><td class='test-name'>POM_CheckProductCount</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:06.7803440</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.PomLoginTests</td><td class='test-name'>POM_GetProductNames</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:07.7461690</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.PomLoginTests</td><td class='test-name'>POM_Login_Success</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:08.8073940</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.SauceDemoPageTests</td><td class='test-name'>OpenSauceDemo_CheckPageTitle</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:05.6551830</td></tr>
+<tr class='other'><td class='class-name'>FirstTests.Tests.ScreenshotDemoTests</td><td class='test-name'>D1_CoY_LamRot_DeChupAnh</td><td><span class='status other'>Chưa chạy</span></td><td class='duration'>00:00:00.0001930</td></tr>
 <tr class='error-row'><td colspan='4'><details><summary>Chi tiết lỗi</summary><pre>Cố &#253; rớt để sinh ảnh minh chứng Phần D</pre></details></td></tr>
-<tr class='passed'><td class='class-name'>FirstTests.Tests.SortTests</td><td class='test-name'>B1_SapXepPriceLowToHigh_GiaTangDan</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:03.6806560</td></tr>
+<tr class='passed'><td class='class-name'>FirstTests.Tests.SortTests</td><td class='test-name'>B1_SapXepPriceLowToHigh_GiaTangDan</td><td><span class='status passed'>Đạt</span></td><td class='duration'>00:00:07.7448720</td></tr>
 
         </tbody>
       </table>
