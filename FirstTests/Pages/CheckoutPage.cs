@@ -84,7 +84,10 @@ namespace FirstTests.Pages
         public CheckoutPage HoanTat()
         {
             // [Lab 8] ClickChoDenKhi đã chờ tới khi URL sang trang hoàn tất
-            ClickChoDenKhi(nutHoanTat, d => d.Url.Contains("checkout-complete.html"));
+            ClickChoDenKhi(
+                nutHoanTat,
+                d => d.Url.Contains("checkout-complete.html") && d.FindElements(loiCamOn).Count > 0
+            );
 
             return this;
         }
