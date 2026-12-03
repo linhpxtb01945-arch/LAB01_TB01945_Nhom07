@@ -1,4 +1,4 @@
-# Thẩm định kết quả AI (Lab 8)
+# Thẩm định kết quả AI (phiên bản B)
 
 > Trang này ghi lại: đã nhờ AI việc gì, bắt được AI sai chỗ nào. **Điền bằng nội dung bạn thực sự đã làm và đã kiểm.**
 
