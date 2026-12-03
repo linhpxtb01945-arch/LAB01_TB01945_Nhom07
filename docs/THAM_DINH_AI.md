@@ -1,4 +1,4 @@
-# Thẩm định kết quả AI (phiên bản A)
+# Thẩm định kết quả AI (phiên bản A và B)
 
 > Trang này ghi lại: đã nhờ AI việc gì, bắt được AI sai chỗ nào. **Điền bằng nội dung bạn thực sự đã làm và đã kiểm.**
 
